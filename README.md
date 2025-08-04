@@ -314,6 +314,37 @@ Custom Anthropic-compatible providers follow this format:
 }
 ```
 
+#### Docker Model Runner
+
+[Docker Model Runner](https://www.docker.com/blog/announcing-docker-model-runner-a-new-way-to-run-and-manage-ai-models-locally/)
+is a feature of Docker Desktop that allows you to run LLMs locally. It provides an
+OpenAI-compatible API, so you can use it with Crush.
+
+Here’s an example configuration for a model running in Docker Model Runner.
+Note that you may need to adjust the `base_url` and `id` depending on your
+Docker Model Runner setup.
+
+```json
+{
+  "$schema": "https://charm.land/crush.json",
+  "providers": {
+    "docker": {
+      "type": "openai",
+      "base_url": "http://localhost:8080/v1",
+      "api_key": "docker",
+      "models": [
+        {
+          "id": "gemma-2b",
+          "name": "Gemma 2B (local)",
+          "context_window": 8192,
+          "default_max_tokens": 4096
+        }
+      ]
+    }
+  }
+}
+```
+
 ## Logging
 
 Sometimes you need to look at logs. Luckily, Crush logs all sorts of
