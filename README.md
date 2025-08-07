@@ -317,32 +317,51 @@ Custom Anthropic-compatible providers follow this format:
 #### Docker Model Runner
 
 [Docker Model Runner](https://www.docker.com/blog/announcing-docker-model-runner-a-new-way-to-run-and-manage-ai-models-locally/)
-is a feature of Docker Desktop that allows you to run LLMs locally. It provides an
-OpenAI-compatible API, so you can use it with Crush.
+is a feature of Docker Desktop or Docker CE that allows you to run LLMs locally. It provides an OpenAI-compatible API endpoint, so you can use it with Crush. 
 
-Here’s an example configuration for a model running in Docker Model Runner.
+Consult the documentation on how to [enable Docker Model Runner for your system](https://docs.docker.com/ai/model-runner/#enable-dmr-in-docker-desktop).
+Here’s an example configuration for a model running in Docker Model Runner. 
 Note that you may need to adjust the `base_url` and `id` depending on your
-Docker Model Runner setup.
+Docker Model Runner setup. 
 
 ```json
 {
   "$schema": "https://charm.land/crush.json",
   "providers": {
-    "docker": {
+    "DMR": {
       "type": "openai",
-      "base_url": "http://localhost:8080/v1",
-      "api_key": "docker",
+      "base_url": "http://localhost:12434/engines/llama.cpp/v1",
+      "api_key": "local-models-are-nice",
       "models": [
-        {
-          "id": "gemma-2b",
-          "name": "Gemma 2B (local)",
-          "context_window": 8192,
-          "default_max_tokens": 4096
+       {
+          "id": "hf.co/unsloth/qwen3-coder-30b-a3b-instruct-gguf:q5_k_m",
+          "name": "qwen3-coder-30b-a3b",
+          "cost_per_1m_in": 0,
+          "cost_per_1m_out": 0,
+          "cost_per_1m_in_cached": 0,
+          "cost_per_1m_out_cached": 0,
+          "context_window": 16000,
+          "default_max_tokens": 5000
         }
       ]
     }
   }
 }
+```
+
+Docker Model Runner automatically serves the model on-demand, but you need to pull the model prior to using it. 
+You can pull models from Docker Hub (or any OCI artifact registry), or from HuggingFace, for example: 
+```shell
+docker model pull ai/qwen3-coder:30B-A3B-UD-Q4_K_XL
+```
+or from HuggingFace (models in the GGUF format):
+```shell
+docker model run hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q6_K
+```
+
+To list the models, for example, to copy the correct model ID for the reference you can run: 
+```
+docker model list
 ```
 
 ## Logging
