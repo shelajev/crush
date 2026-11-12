@@ -11,7 +11,7 @@ jobs:
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
       - id: check
@@ -26,6 +26,6 @@ jobs:
   nightly:
     needs: check
     if: needs.check.outputs.should_run == 'true'
-    uses: charmbracelet/meta/.github/workflows/nightly.yml@main
+    uses: charmbracelet/meta/.github/workflows/nightly.yml@2031836b979f4138001f6b31cee3fc2cf3dc9c28 # main
     secrets:
       goreleaser_key: ${{ secrets.GORELEASER_KEY }}

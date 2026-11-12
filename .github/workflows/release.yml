@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   goreleaser:
-    uses: charmbracelet/meta/.github/workflows/goreleaser.yml@main
+    uses: charmbracelet/meta/.github/workflows/goreleaser.yml@2031836b979f4138001f6b31cee3fc2cf3dc9c28 # main
     with:
       macos_sign_entitlements: "./.github/entitlements.plist"
     secrets:

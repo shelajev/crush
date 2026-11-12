@@ -1,9 +1,9 @@
 name: build
-on: [push, pull_request]
+on: [push]
 
 jobs:
   build:
-    uses: charmbracelet/meta/.github/workflows/build.yml@main
+    uses: charmbracelet/meta/.github/workflows/build.yml@2031836b979f4138001f6b31cee3fc2cf3dc9c28 # main
     with:
       go-version: ""
       go-version-file: ./go.mod
@@ -19,7 +19,7 @@ jobs:
     if: ${{ github.actor == 'dependabot[bot]' && github.event_name == 'pull_request'}}
     steps:
       - id: metadata
-        uses: dependabot/fetch-metadata@v2
+        uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       - run: |
